@@ -9,6 +9,12 @@ bool isSameTree(TreeNode* p, TreeNode* q) {
 // Time Complexity : O(N)
 // Space Complexity : O(N)
 
+/*
+Let N be the number of nodes in the smaller tree.
+- Time: O(N) in the worst case, where N is the number of nodes in the smaller tree. We stop at the first mismatch.
+- Auxiliary space: O(H), where H is the maximum recursion depth.
+*/
+
 // Iterative Approach
 class Solution {
 public:
@@ -47,3 +53,4 @@ public:
 };
 // Time Complexity : O(N)
 // Space Complexity : O(2*N)
+
