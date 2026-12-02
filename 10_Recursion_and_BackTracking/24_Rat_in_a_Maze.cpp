@@ -39,7 +39,7 @@ public:
     }
 };
 
-## 🧠 Time and Space Complexity
+/* ## 🧠 Time and Space Complexity
 
 ### ✅ Time Complexity: `O(4^(n^2))`
 - In the worst case, from each cell, the rat can move in 4 directions (D, L, R, U).
@@ -56,3 +56,61 @@ public:
   - `L` = average length of each path (up to `2n-2` characters in worst case).
 
 > Overall space complexity: **O(n^2 + k × L)**
+*/
+
+// Coding more on perspective of pure Recursion
+class Solution {
+  public:
+    vector<string> ans;
+    bool isSafe(int row,int col,int m,int n){
+        
+        if(row>=0 && row<m && col>=0 && col<n){
+            return true;
+        }
+        
+        return false;
+    }
+    void solve(int row,int col,int m,int n,vector<vector<int>>& maze,string& path){
+        
+        if(!isSafe(row,col,m,n) || maze[row][col] == 0){
+            return ;
+        }
+        
+        if(row == m-1 && col == n-1){
+            ans.push_back(path);
+            return ;
+        }
+        
+        maze[row][col] = 0;
+        
+        path.push_back('D');
+        solve(row+1,col,m,n,maze,path);
+        path.pop_back();
+        
+        path.push_back('U');
+        solve(row-1,col,m,n,maze,path);
+        path.pop_back();
+        
+        path.push_back('L');
+        solve(row,col-1,m,n,maze,path);
+        path.pop_back();
+        
+        path.push_back('R');
+        solve(row,col+1,m,n,maze,path);
+        path.pop_back();
+        
+        maze[row][col] = 1;
+        
+    }
+    vector<string> ratInMaze(vector<vector<int>> &maze) {
+
+      string path = "";
+      int n = maze.size();
+      solve(0, 0, n, n, maze,path);
+      
+      sort(ans.begin(),ans.end());
+
+      return ans;
+    }
+};
+/*If we talk about the actual time complexity of such matrix ques , its usually be O(3^(N*N)) , because every valid element gets 3 options to move , becuase it is not allowed to go to the same eleemnt from which it has come.*/
