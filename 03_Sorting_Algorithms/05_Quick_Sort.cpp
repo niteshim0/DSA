@@ -114,3 +114,120 @@ Partitioning step can be parallelized for improved performance in multi-core or 
 Important in theoretical computer science for analyzing average-case complexity and developing new techniques.
 */
 
+/* Some more improvements in the code */
+
+// 1. Easiest to Explain
+class Solution {
+public:
+    int partition(vector<int>& arr, int low, int high) {
+
+        int pi = low;
+        int pivot = arr[high];
+        for (int i = low; i < high; i++) {
+
+            if (arr[i] <= pivot) {
+                swap(arr[i], arr[pi]);
+                pi++;
+            }
+        }
+        swap(arr[pi], arr[high]);
+
+        return pi;
+    }
+    void quickSort(vector<int>& arr, int low, int high) {
+        if (low >= high) {
+            return;
+        }
+
+        int pivot = partition(arr, low, high);
+        quickSort(arr, low, pivot - 1);
+        quickSort(arr, pivot + 1, high);
+    }
+    vector<int> sortArray(vector<int>& nums) {
+        quickSort(nums,0,nums.size()-1);
+        return nums;
+    }
+};
+
+// Time Complexity : Average and Best Case : O(NlogN) , Worst Case : O(N*N)
+// Space Complexity : Auxiliary Space : O(1) , Recursion Stack Space : O(N)
+// Problem with this : The manual quicksort implementation uses a fixed pivot (last element) without randomization, leading to O(n^2) worst-case complexity on sorted or nearly-sorted inputs.
+
+//* 2. Using Randomization on Indexes 
+class Solution {
+public:
+    int partition(vector<int>& arr, int low, int high) {
+
+        int randomIndex = low + rand() % (high - low + 1);
+        swap(arr[randomIndex], arr[high]);
+
+        int pi = low;
+        int pivot = arr[high];
+        for (int i = low; i < high; i++) {
+
+            if (arr[i] <= pivot) {
+                swap(arr[i], arr[pi]);
+                pi++;
+            }
+        }
+        swap(arr[pi], arr[high]);
+
+        return pi;
+    }
+    void quickSort(vector<int>& arr, int low, int high) {
+        if (low >= high) {
+            return;
+        }
+
+        int pivot = partition(arr, low, high);
+        quickSort(arr, low, pivot - 1);
+        quickSort(arr, pivot + 1, high);
+    }
+    vector<int> sortArray(vector<int>& nums) {
+        quickSort(nums, 0, nums.size() - 1);
+        return nums;
+    }
+};
+// Same Complexity : 
+// Fails when there is lot of duplicate elements because our recursion reduces only by 1 , because in case of duplicate elements , even after randomization , pivot points to the last index
+
+// 3. Safest Choice : Use Dutch National Flag Algorithm for pivot partition 
+
+class Solution {
+public:
+    void quickSort(vector<int>& arr, int low, int high) {
+
+        if (low >= high) return;
+
+        int pivot = arr[high];
+
+        int lt = low;
+        int i = low;
+        int gt = high;
+
+        while (i <= gt) {
+
+            if (arr[i] < pivot) {
+                swap(arr[i], arr[lt]);
+                lt++;
+                i++;
+            }
+            else if (arr[i] > pivot) {
+                swap(arr[i], arr[gt]);
+                gt--;
+            }
+            else {
+                i++;
+            }
+        }
+
+        quickSort(arr, low, lt - 1);
+        quickSort(arr, gt + 1, high);
+    }
+
+    vector<int> sortArray(vector<int>& nums) {
+        quickSort(nums, 0, nums.size() - 1);
+        return nums;
+    }
+};
+
