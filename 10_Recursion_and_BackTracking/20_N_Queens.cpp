@@ -48,6 +48,57 @@ public:
 // Time Complexity : O(N!*N)
 // Space Complexity : O(N*N)
 
+// Approach I :: Using for loop
+class Solution {
+public:
+    vector<vector<string>> result;
+    int N;
+    bool isValid(vector<string>& board, int row, int col) {
+
+        for (int i = row - 1; i >= 0; i--) {
+            if (board[i][col] == 'Q') {
+                return false;
+            }
+        }
+
+        for (int i = row - 1, j = col + 1; i >= 0 && j < N; i--, j++) {
+            if (board[i][j] == 'Q') {
+                return false;
+            }
+        }
+
+        for (int i = row - 1, j = col - 1; i >= 0 && j >= 0; i--, j--) {
+            if (board[i][j] == 'Q') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+    void solve(vector<string>& board, int row) {
+
+        if (row >= N) {
+            result.push_back(board);
+            return;
+        }
+
+        for (int col = 0; col < N; col++) {
+
+            if (isValid(board, row, col)) {
+                board[row][col] = 'Q';
+                solve(board, row + 1);
+                board[row][col] = '.';
+            }
+        }
+    }
+    vector<vector<string>> solveNQueens(int n) {
+        N = n;
+        vector<string> board(n, string(n, '.'));
+        solve(board, 0);
+        return result;
+    }
+};
+
 // Approach-II
 
 class Solution {
@@ -88,3 +139,63 @@ public:
 };
 // Time Complexity : O(N!)
 // Space Complexity : O(N*N)
+
+// Similar to Approach 2 // Using sets
+
+
+class Solution {
+public:
+    vector<vector<string>> result;
+    int N;
+    unordered_set<int> cols;
+    unordered_set<int> diag;
+    unordered_set<int> antiDiag;
+
+    void solve(vector<string>& board, int row) {
+
+        if (row >= N) {
+            result.push_back(board);
+            return;
+        }
+
+        for (int col = 0; col < N; col++) {
+
+            int di = row + col;
+            int anti = row - col;
+
+            if (cols.find(col) == cols.end() &&
+                diag.find(di) == diag.end() &&
+                antiDiag.find(anti) == antiDiag.end()) {
+
+                cols.insert(col);
+                diag.insert(di);
+                antiDiag.insert(anti);
+
+                board[row][col] = 'Q';
+
+                solve(board, row + 1);
+
+                board[row][col] = '.';
+
+                cols.erase(col);
+                diag.erase(di);
+                antiDiag.erase(anti);
+            }
+        }
+    }
+
+    vector<vector<string>> solveNQueens(int n) {
+
+        result.clear();
+        cols.clear();
+        diag.clear();
+        antiDiag.clear();
+
+        N = n;
+        vector<string> board(n, string(n, '.'));
+
+        solve(board, 0);
+
+        return result;
+    }
+};
