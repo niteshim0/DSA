@@ -12,3 +12,4 @@ void rec(){
 int main(){
   rec();
 }
+// Here we have given base case to our recursive function(rec()) , so it is certain that , recursive will not be called again if this particular condition is met for this recursive function.
